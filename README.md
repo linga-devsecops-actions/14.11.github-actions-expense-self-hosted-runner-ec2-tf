@@ -94,3 +94,46 @@ github.com/orgs/joindevops-actions/repositories
 
 click on 'joindevops-actions->settings->actions--> runner group->default -> select 'allow public repositories`
 ```
+
+
+* Step-1:
+```
+aws configure
+aws s3 ls 
+aws eks update-kubeconfig --region us-east-1 --name expense-dev
+kubectl get nodes
+```
+* step-2:
+
+# runner ec2 wants to connect eks cluster 'expense-dev'
+* add the runner sg in eks cluster control node, add new rule with HTTPS, 443 and its runner sg id.
+
+```
+git clone https://github.com/linga-devsecops-actions/14.17.github-actions-expense-mysql.git
+
+cd 14.17.github-actions-expense-mysql/helm
+
+sudo vim values.yaml
+
+deployment:
+  imageURL: lingadevops/mysql
+  imageVersion: v1.1
+
+kubectl create namespace expense
+
+helm upgrade --install mysql . -n expense
+
+kubectl get pods -n expense
+
+kubectl get svc -n expense
+
+kubectl get pods -n expense
+
+kubectl exec -it -n expense  mysql-8b749c7c8-tjwnl  -- bash
+
+ mysql -h mysql -u root -pExpenseApp@1
+
+use transactions;
+
+select * from transactions;
+```
